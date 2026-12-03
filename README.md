@@ -1,5 +1,3 @@
-Ссылка на репозиторий GitHub: https://github.com/heezekiiiah/savings-tracker-group
-
 Инструкция по запуску проекта на вашем компьютере:
 
 1.Скачайте проект (нажмите кнопку Code -> Download ZIP).
