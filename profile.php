@@ -10,10 +10,8 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 $username = $_SESSION['username'];
 
-// 1. Hitung total target
 $total_goals = $conn->query("SELECT COUNT(*) as total FROM goals WHERE user_id = '$user_id'")->fetch_assoc()['total'];
 
-// 2. Hitung total saldo riil (Deposit - Withdraw)
 $total_saved_result = $conn->query("
     SELECT 
         COALESCE(SUM(CASE WHEN t.type = 'deposit' THEN t.amount ELSE 0 END), 0) - 
@@ -25,7 +23,6 @@ $total_saved_result = $conn->query("
 $total_saved_data = $total_saved_result->fetch_assoc();
 $total_saved = $total_saved_data['total'] ? $total_saved_data['total'] : 0;
 
-// 3. Ambil Riwayat Transaksi (History)
 $history_query = $conn->query("
     SELECT t.amount, t.type, g.name as goal_name 
     FROM transactions t 
@@ -80,7 +77,6 @@ $history_query = $conn->query("
         </div>
     </div>
 
-    <!-- BAGIAN RIWAYAT TRANSAKSI (BARU) -->
     <div class="card shadow-sm">
         <div class="card-header bg-dark text-white">
             <h5 class="mb-0">История транзакций</h5>
